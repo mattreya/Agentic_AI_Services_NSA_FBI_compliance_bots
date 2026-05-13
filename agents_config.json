@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "project": "DevSecOps_Course",
+  "module": 9,
+  "description": "Security Agent Suite based on Careful Adoption of Agentic AI Services guidance",
+  "agents": [
+    {
+      "name": "auditor-agent",
+      "role": "Monitoring and Auditing",
+      "definition_file": ".gemini/agents/auditor-agent.md",
+      "key_feature": "Unified audit logs for all inter-agent interactions"
+    },
+    {
+      "name": "guardrail-agent",
+      "role": "Guardrails and Constraints",
+      "definition_file": ".gemini/agents/guardrail-agent.md",
+      "key_feature": "Declarative safety contracts that cannot be overridden"
+    },
+    {
+      "name": "identity-agent",
+      "role": "Identity Management",
+      "definition_file": ".gemini/agents/identity-agent.md",
+      "key_feature": "Mutual TLS (mTLS) for all inter-agent API calls"
+    },
+    {
+      "name": "oversight-agent",
+      "role": "Human-in-the-Loop",
+      "definition_file": ".gemini/agents/oversight-agent.md",
+      "key_feature": "Quarantine mechanisms for sensitive requests"
+    },
+    {
+      "name": "evaluator-agent",
+      "role": "Appropriate Evaluation & Output Validation",
+      "definition_file": ".gemini/agents/evaluator-agent.md",
+      "key_feature": "Redundant validation in sandboxed environments"
+    }
+  ]
+}
