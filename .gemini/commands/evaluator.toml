@@ -1,0 +1,2 @@
+description = "Invoke the Evaluator Agent for output validation and sandboxed testing."
+prompt = "@evaluator-agent {{args}}"

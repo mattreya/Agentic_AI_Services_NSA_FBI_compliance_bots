@@ -1,0 +1,2 @@
+description = "Invoke the Identity Agent for identity management and mTLS enforcement."
+prompt = "@identity-agent {{args}}"

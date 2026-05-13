@@ -1,0 +1,2 @@
+description = "Invoke the Oversight Agent for human-in-the-loop validation and quarantine."
+prompt = "@oversight-agent {{args}}"

@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "name": "check-target-gittree",
+            "type": "command",
+            "command": "bash .gemini/hooks/check_git.sh",
+            "description": "Checks if target_gittree is empty or needs a pull."
+          }
+        ]
+      }
+    ]
+  }
+}

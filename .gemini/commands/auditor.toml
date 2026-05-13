@@ -1,0 +1,2 @@
+description = "Invoke the Auditor Agent for continuous monitoring and auditing."
+prompt = "@auditor-agent {{args}}"
