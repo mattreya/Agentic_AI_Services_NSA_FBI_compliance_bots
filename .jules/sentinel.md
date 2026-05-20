@@ -1,0 +1,4 @@
+## 2026-05-20 - [Safe JSON Construction in Bash]
+**Vulnerability:** Bash scripts dynamically constructing JSON using string concatenation/interpolation (e.g., `echo -e "{ \"key\": \"$VALUE\" }"`) can easily be exploited via JSON injection if the user controls `$VALUE` or if it contains unexpected characters like quotes or newlines.
+**Learning:** This repo's `.gemini/hooks/check_git.sh` had this vulnerability. Directly interpolating bash variables into JSON strings is risky because characters aren't properly escaped.
+**Prevention:** Use `jq` with the `--arg` flag to pass variables securely. `jq` will properly escape and serialize the variables into a JSON object, mitigating any injection risks. Example: `jq -n --arg msg "$VALUE" '{ "key": $msg }'`.
