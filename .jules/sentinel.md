@@ -1,0 +1,4 @@
+## 2026-05-13 - JSON Injection in Bash Scripts
+**Vulnerability:** Bash scripts were manually constructing JSON output via string interpolation (echo "{\"key\": \"$VALUE\"}"). If $VALUE contained double quotes, backslashes, or control characters, the resulting JSON would be invalid or lead to JSON injection, potentially altering the structure of the data sent to the agent CLI.
+**Learning:** Manual construction of JSON strings in bash is inherently unsafe because bash variables can contain characters that break JSON syntax. Relying on simple string substitution opens the door to unescaped data corruption.
+**Prevention:** Always use tools designed for structured data manipulation like `jq`. Specifically, use `jq -n --arg name "$value" '{key: $name}'` to safely pass bash variables into JSON output, ensuring proper escaping.
