@@ -1,0 +1,4 @@
+## 2024-05-14 - JSON Injection in Bash Scripts
+**Vulnerability:** Bash scripts constructing JSON payloads manually using `echo -e` and string interpolation (e.g., `echo "{\"msg\": \"$MESSAGE\"}"`) are vulnerable to JSON injection. If `$MESSAGE` contains unescaped characters like quotes (`"`) or newlines, it can break the JSON structure or allow arbitrary JSON fields to be injected.
+**Learning:** This is a common pattern in the agent hooks (e.g., `check_git.sh`) since they communicate via JSON. It exists because `echo` is the simplest way to print output, but developers often overlook the strict formatting requirements of JSON.
+**Prevention:** Always use `jq` to construct JSON in bash scripts. Specifically, use `jq -n --arg varName "$varValue" '{key: $varName}'`. The `--arg` flag ensures that the variable's value is properly escaped and treated purely as a string, completely preventing JSON injection.
