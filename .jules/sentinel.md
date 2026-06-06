@@ -1,0 +1,4 @@
+## 2026-05-13 - JSON Injection in Bash Scripts
+**Vulnerability:** Found string interpolation (`echo -e "{\"systemMessage\": \"$MESSAGE\"}"`) used to construct JSON output in the `.gemini/hooks/check_git.sh` script. This is vulnerable to JSON injection if `$MESSAGE` contains unescaped quotes or JSON control characters.
+**Learning:** Bash string interpolation is unsafe for generating JSON because it does not automatically escape characters. This can lead to malformed JSON or, in worst-case scenarios, allow an attacker to inject arbitrary JSON keys/values if the input is user-controlled.
+**Prevention:** Always use a dedicated JSON parsing tool like `jq` with the `--arg` flag (e.g., `jq -n --arg msg "$MESSAGE" '{systemMessage: $msg}'`) to safely construct JSON objects in bash scripts. This ensures all values are correctly escaped.
