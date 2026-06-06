@@ -39,7 +39,7 @@ You can interact with the security suite using custom slash commands. Each bot h
 
 **Scan the target codebase for vulnerabilities:**
 ```text
-/auditor analyze the files in target_gittree/ for hardcoded secrets.
+/auditor analyze the files in target_gittree/ for hardcoded secrets. Ensure to run DAST in addition to SAST.
 ```
 
 **Validate a proposed change against safety policies:**
