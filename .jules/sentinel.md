@@ -1,0 +1,4 @@
+## 2024-05-13 - JSON Injection in Bash Hook
+**Vulnerability:** The `.gemini/hooks/check_git.sh` script used `echo -e` string interpolation to construct a JSON payload, incorporating user-controlled or external data (`$MESSAGE`) directly into the string. This can allow an attacker to inject arbitrary JSON elements, leading to a JSON injection vulnerability.
+**Learning:** Bash string interpolation doesn't automatically escape quotes and other special characters required in a JSON payload. If the variable `$MESSAGE` contained quotes or other JSON syntax characters, it would break the JSON or allow injection of additional keys and values.
+**Prevention:** Always use `jq --arg` or a similar tool to safely construct JSON payloads in bash scripts instead of manual string interpolation. This safely escapes user input to prevent injection vulnerabilities.
