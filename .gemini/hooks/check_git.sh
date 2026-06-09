@@ -45,7 +45,9 @@ fi
 
 # 5. Output JSON for Gemini CLI
 if [ "$NEEDS_ACTION" = true ]; then
-    echo -e "{\n  \"systemMessage\": \"⚠️  $MESSAGE\",\n  \"hookSpecificOutput\": {\n    \"additionalContext\": \"Status Report: $MESSAGE Please inform the user and ask if they would like to sync the target_gittree now.\"\n  }\n}"
+    jq -n --arg msg "⚠️  $MESSAGE" \
+          --arg ctx "Status Report: $MESSAGE Please inform the user and ask if they would like to sync the target_gittree now." \
+          '{ "systemMessage": $msg, "hookSpecificOutput": { "additionalContext": $ctx } }'
 else
     # Even if no action is needed, we can provide a small status if desired, 
     # but the instructions say silence is mandatory unless providing JSON.
