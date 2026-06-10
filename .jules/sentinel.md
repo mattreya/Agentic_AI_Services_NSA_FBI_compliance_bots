@@ -1,0 +1,4 @@
+## 2024-05-17 - Prevent JSON Injection in Bash Scripts
+**Vulnerability:** Constructing JSON strings in bash scripts using variable interpolation (e.g., `echo "{ \"message\": \"$MESSAGE\" }"`) is vulnerable to JSON injection if the variable contains unescaped quotes or newlines.
+**Learning:** Even internal bash scripts used for hooks can be vectors for injection if they dynamically generate JSON that is parsed by other tools (like the Gemini CLI).
+**Prevention:** Always use `jq --arg` to safely pass bash variables into JSON structures. This ensures that the variables are properly escaped and handled as JSON strings.
