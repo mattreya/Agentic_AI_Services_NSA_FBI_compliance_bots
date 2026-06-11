@@ -11,7 +11,7 @@ This project implements a suite of security agents (Auditor, Guardrail, Identity
 
 ## Bot Operations
 The bots are trained to:
-1. **Scan:** Regularly inspect `target_gittree/` for security vulnerabilities, policy violations, and unauthorized changes.
+1. **Scan:** Regularly inspect `target_gittree/` for security vulnerabilities, policy violations, and unauthorized changes. Must always run DAST in addition to normal SAST checks.
 2. **Monitor:** Track all actions performed by other agents or users within the `target_gittree/`.
 3. **Audit:** Maintain a tamper-resistant log of all interactions.
 
