@@ -1,0 +1,4 @@
+## 2024-05-13 - JSON Injection in Hook Output
+**Vulnerability:** The script `.gemini/hooks/check_git.sh` used string interpolation (`echo -e "{\"systemMessage\": \"$MESSAGE\"}"`) to construct JSON output for the Gemini CLI. If the `$MESSAGE` variable contains unescaped quotes or JSON control characters, the resulting JSON would be invalid or could be manipulated to inject additional fields.
+**Learning:** String interpolation for constructing JSON in bash scripts is unsafe. It lacks proper escaping and can easily lead to JSON injection vulnerabilities, especially when variable contents are dynamic or user-controlled.
+**Prevention:** Always use tools like `jq` with the `--arg` flag to construct JSON safely in bash scripts. This ensures all values are correctly escaped. For example: `jq -n --arg msg "$MESSAGE" '{systemMessage: $msg}'`.
