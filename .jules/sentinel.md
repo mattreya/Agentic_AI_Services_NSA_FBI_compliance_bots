@@ -1,0 +1,4 @@
+## 2024-05-15 - [JSON Injection Vulnerability]
+**Vulnerability:** Found a JSON injection vulnerability in `.gemini/hooks/check_git.sh` where dynamic string interpolation was used to construct JSON (`echo -e "{\n  \"systemMessage\": \"⚠️  $MESSAGE\",\n...`). If `$MESSAGE` contains double quotes or unescaped control characters, it breaks the JSON structure or allows injection of arbitrary JSON fields.
+**Learning:** Bash string interpolation is unsafe for generating JSON when variables contain arbitrary text. The JSON format is strict and variables must be properly serialized and escaped to guarantee well-formed JSON.
+**Prevention:** Use `jq` with the `--arg` flag to safely build JSON in bash scripts instead of manual string construction. This ensures the variables are correctly encoded as strings and handles any needed escaping automatically.
