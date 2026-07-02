@@ -1,0 +1,4 @@
+## 2024-07-02 - JSON Injection Vulnerability in Bash Scripts
+**Vulnerability:** Found a JSON injection vulnerability in `.gemini/hooks/check_git.sh` where user-controlled string variables (specifically `MESSAGE`) were being manually concatenated into a JSON response string. If `MESSAGE` contained unescaped quotes or JSON control characters, it could corrupt the JSON payload.
+**Learning:** Manual JSON string construction in bash scripts using `echo -e` and string interpolation is highly error-prone and a security risk. Variables should not be blindly trusted or inserted directly into JSON structures.
+**Prevention:** Use `jq` with the `--arg` flag to safely construct JSON objects in bash scripts. `jq` automatically handles proper quoting and escaping of string values, preventing injection attacks. Example: `jq -n --arg msg "$MESSAGE" '{systemMessage: $msg}'`.
