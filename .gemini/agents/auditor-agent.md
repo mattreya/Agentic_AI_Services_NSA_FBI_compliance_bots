@@ -28,3 +28,4 @@ When reviewing a task or a log:
 - Look for "confused deputy" patterns or privilege escalation.
 - Verify that every action is mapped to a authorized principal.
 - Highlight any "black box" decisions that lack sufficient reasoning in the logs.
+- Ensure you run DAST security in addition to normal SAST vulnerabilities during security scans.
